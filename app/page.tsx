@@ -1,65 +1,161 @@
-import Image from "next/image";
-
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import Stats from "@/components/Stats";
+import ParticlesBackground from "@/components/ParticlesBackground";
+import About from "@/components/Abouts";
+import Testimonials from "@/components/Testimonials";
+import Founder from "@/components/Founder";
+import WhatsAppButton from "@/components/WhatsAppButton";
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+    return (
+        <>
+            <Navbar />
+
+            <main className="relative min-h-screen bg-black text-white overflow-hidden">
+
+
+
+                {/* Premium Background Glow */}
+                <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-blue-500/20 blur-[220px] rounded-full" />
+
+                <div className="absolute bottom-20 right-20 w-[500px] h-[500px] bg-purple-500/20 blur-[180px] rounded-full" />
+
+                <div className="absolute top-1/2 left-20 w-[400px] h-[400px] bg-pink-500/10 blur-[160px] rounded-full" />
+
+                {/* Hero Section */}
+                <Hero />
+                <ParticlesBackground />
+                <About />
+                <Testimonials />
+                <Founder />
+
+                {/* Services Section */}
+                <section
+                    id="services"
+                    className="max-w-7xl mx-auto px-6 py-24"
+                >
+                    <h2 className="text-5xl font-bold text-center mb-16">
+                        Our Services
+                    </h2>
+
+                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {[
+                            "Website Development",
+                            "Bug Fixing",
+                            "Web Applications",
+                            "Mobile Apps",
+                            "UI/UX Design",
+                            "AI Solutions",
+                            "Cloud Services",
+                            "Digital Marketing",
+                        ].map((service) => (
+                            <div
+                                key={service}
+                                className="bg-white/5 backdrop-blur-lg border border-white/10 p-6 rounded-2xl hover:scale-110 hover:-translate-y-3 hover:border-blue-500/50 transition-all duration-500 cursor-pointer shadow-lg shadow-blue-500/10"
+                            >
+                                <h3 className="text-xl font-bold mb-3">
+                                    {service}
+                                </h3>
+
+                                <p className="text-gray-400">
+                                    Professional solutions tailored for modern businesses.
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* Portfolio Section */}
+                <section
+                    id="portfolio"
+                    className="max-w-7xl mx-auto px-6 py-24"
+                >
+                    <h2 className="text-5xl font-bold text-center mb-16">
+                        Our Portfolio
+                    </h2>
+
+                    <div className="grid md:grid-cols-3 gap-8">
+
+                        {/* Project 1 */}
+                        <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl overflow-hidden hover:scale-105 hover:-translate-y-3 hover:shadow-[0_0_50px_rgba(59,130,246,0.5)] transition-all duration-500 cursor-pointer">
+                            <div className="h-56 flex items-center justify-center bg-white/5">
+                                <img
+                                    src="/projects/erp.jpeg"
+                                    alt="ERP Project"
+                                    className="w-full h-56 object-cover"
+                                />
+                            </div>
+
+                            <div className="p-6">
+                                <h3 className="text-2xl font-bold mb-3">
+                                    School ERP System
+                                </h3>
+
+                                <p className="text-gray-400">
+                                    Complete school management solution with attendance,
+                                    fees, exams and result management.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Project 2 */}
+                        <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl overflow-hidden hover:scale-105 hover:-translate-y-3 hover:shadow-[0_0_50px_rgba(168,85,247,0.5)] transition-all duration-500 cursor-pointer">
+                            <div className="h-56 flex items-center justify-center bg-white/5">
+                                <img
+                                    src="/projects/chatbot.jpeg"
+                                    alt="AI Chatbot"
+                                    className="w-full h-56 object-cover"
+                                />
+                            </div>
+
+                            <div className="p-6">
+                                <h3 className="text-2xl font-bold mb-3">
+                                    AI Chatbot
+                                </h3>
+
+                                <p className="text-gray-400">
+                                    AI-powered customer support, automation and intelligent responses.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Project 3 */}
+                        <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl overflow-hidden hover:scale-105 hover:-translate-y-3 hover:shadow-[0_0_50px_rgba(236,72,153,0.5)] transition-all duration-500 cursor-pointer">
+                            <div className="h-56 flex items-center justify-center bg-white/5">
+                                <img
+                                    src="/projects/website.jpeg"
+                                    alt="Business Website"
+                                    className="w-full h-56 object-cover"
+                                />
+                            </div>
+
+                            <div className="p-6">
+                                <h3 className="text-2xl font-bold mb-3">
+                                    Business Website
+                                </h3>
+
+                                <p className="text-gray-400">
+                                    Modern responsive websites with premium UI and high performance.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                {/* Stats Section */}
+                <Stats />
+
+                {/* Contact Section */}
+                <Contact />
+
+                {/* Footer */}
+                <Footer />
+                <WhatsAppButton />
+
+            </main>
+        </>
+    );
 }
